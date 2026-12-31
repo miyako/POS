@@ -35,6 +35,10 @@ class ReleaseSourceTests(unittest.TestCase):
         for name in ("template.json", "package.json", "README.md", "release-policy.json",
                      "workflow-contract.json", "tests/test_cli.py", "tests/cli-contract.json"):
             shutil.copy2(ROOT / name, self.root / name)
+        fixture_config = self.root / "template.json"
+        fixture_data = json.loads(fixture_config.read_text(encoding="utf-8"))
+        fixture_data["initialized"] = False
+        fixture_config.write_text(json.dumps(fixture_data), encoding="utf-8")
         self.environment = patch.dict(os.environ, {"GITHUB_REPOSITORY": self.repository})
         self.environment.start()
         self.addCleanup(self.environment.stop)
@@ -51,6 +55,9 @@ class ReleaseSourceTests(unittest.TestCase):
         self.commit("initialized fixture")
         subprocess.run(["git", "init", "-q", "--bare", str(self.origin)],
                        check=True, capture_output=True, text=True)
+        # Keep the bare remote's HEAD off main so tests can delete main.
+        subprocess.run(["git", "symbolic-ref", "HEAD", "refs/heads/unused"],
+                       cwd=self.origin, check=True, capture_output=True, text=True)
         self.git("config", "url." + str(self.origin) + ".insteadOf", self.origin_url)
         self.git("push", "-q", "origin", "HEAD:refs/heads/main")
         # Git expands insteadOf in get-url, but the configured origin is GitHub.

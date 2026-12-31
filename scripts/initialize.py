@@ -101,7 +101,10 @@ def initialize(root, repository, namespace, cli, language, feature):
         old["namespace"]: namespace,
         old["cli"]: cli,
     }
-    pattern = re.compile("|".join(re.escape(value) for value in replacements))
+    # Longest identity first so a repository name that prefixes its namespace
+    # (e.g. POS / POSDevices) is not replaced inside the longer identifier.
+    pattern = re.compile("|".join(
+        re.escape(value) for value in sorted(replacements, key=len, reverse=True)))
     # Stage and validate every rewritten file before moving anything into place.
     with tempfile.TemporaryDirectory(prefix=".initialize-", dir=root) as temporary:
         stage = Path(temporary)

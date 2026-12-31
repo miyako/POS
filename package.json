@@ -1,8 +1,8 @@
 {
-  "name": "4d-component-template",
+  "name": "POS",
   "version": "0.1.0",
   "private": true,
-  "description": "Deterministic UTF-8 greeting example",
+  "description": "Receipt printers and cash drawers",
   "license": "MIT",
   "tool": {
     "platform": "macos",

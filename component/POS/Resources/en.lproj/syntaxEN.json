@@ -1,0 +1,427 @@
+{
+	"_method_": {},
+	"cs.POSDevices": {
+		"CashDrawer": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *device* : Text )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"device",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"Receipt": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"_CLI": {
+			"new()": {
+				"Syntax": "**.new**( *executableName* : Text; *target* : Text )",
+				"Params": [
+					[
+						"executableName",
+						"Text",
+						"->"
+					],
+					[
+						"target",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"ReceiptPrinter": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *device* : Text )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"device",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_Device": {
+			"new()": {
+				"Syntax": "**.new**( *target* : Text; *device* : Text )",
+				"Params": [
+					[
+						"target",
+						"Text",
+						"->"
+					],
+					[
+						"device",
+						"Text",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		}
+	},
+	"CashDrawer": {
+		"status()": {
+			"Syntax": "**.status**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"open()": {
+			"Syntax": "**.open**( *pin* : Integer; *pulseMs* : Integer )->result : Object",
+			"Params": [
+				[
+					"pin",
+					"Integer",
+					"->"
+				],
+				[
+					"pulseMs",
+					"Integer",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_Device"
+	},
+	"Receipt": {
+		"cut()": {
+			"Syntax": "**.cut**( *mode* : Text )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"mode",
+					"Text",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"image()": {
+			"Syntax": "**.image**( *file* : 4D.File )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"openDrawer()": {
+			"Syntax": "**.openDrawer**( *pin* : Integer; *pulseMs* : Integer )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"pin",
+					"Integer",
+					"->"
+				],
+				[
+					"pulseMs",
+					"Integer",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"qr()": {
+			"Syntax": "**.qr**( *value* : Text; *size* : Integer )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"size",
+					"Integer",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"row()": {
+			"Syntax": "**.row**( *left* : Text; *right* : Text; *style* : Object )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"left",
+					"Text",
+					"->"
+				],
+				[
+					"right",
+					"Text",
+					"->"
+				],
+				[
+					"style",
+					"Object",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"feed()": {
+			"Syntax": "**.feed**( *lines* : Integer )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"lines",
+					"Integer",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"toObject()": {
+			"Syntax": "**.toObject**()->job : Object",
+			"Params": [
+				[
+					"job",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"line()": {
+			"Syntax": "**.line**( *value* : Text; *style* : Object )->self : cs.POSDevices.Receipt",
+			"Params": [
+				[
+					"value",
+					"Text",
+					"->"
+				],
+				[
+					"style",
+					"Object",
+					"->"
+				],
+				[
+					"self",
+					"cs.POSDevices.Receipt",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"ops": {
+			"Syntax": "ops : Collection"
+		}
+	},
+	"_CLI": {
+		"execute()": {
+			"Syntax": "**.execute**( *arguments* : Collection )->result : Object",
+			"Params": [
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get compiled()": {
+			"Syntax": "**.get compiled**()->compiled : Boolean",
+			"Params": [
+				[
+					"compiled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"target": {
+			"Syntax": "target : Text"
+		},
+		"executableName": {
+			"Syntax": "executableName : Text"
+		}
+	},
+	"ReceiptPrinter": {
+		"ports()": {
+			"Syntax": "**.ports**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"status()": {
+			"Syntax": "**.status**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"preview()": {
+			"Syntax": "**.preview**( *receipt* : cs.POSDevices.Receipt; *out* : 4D.File )->result : Object",
+			"Params": [
+				[
+					"receipt",
+					"cs.POSDevices.Receipt",
+					"->"
+				],
+				[
+					"out",
+					"4D.File",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"printReceipt()": {
+			"Syntax": "**.printReceipt**( *receipt* : cs.POSDevices.Receipt )->result : Object",
+			"Params": [
+				[
+					"receipt",
+					"cs.POSDevices.Receipt",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "_Device"
+	},
+	"_Device": {
+		"capabilities()": {
+			"Syntax": "**.capabilities**()->result : Object",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"timeoutMs": {
+			"Syntax": "timeoutMs : Integer"
+		},
+		"device": {
+			"Syntax": "device : Text"
+		}
+	},
+	"_Process": {
+		"execute()": {
+			"Syntax": "**.execute**( *file* : 4D.File; *arguments* : Collection )->result : Object",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->"
+				],
+				[
+					"arguments",
+					"Collection",
+					"->"
+				],
+				[
+					"result",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"quote()": {
+			"Syntax": "**.quote**( *argument* : Text )->quoted : Text",
+			"Params": [
+				[
+					"argument",
+					"Text",
+					"->"
+				],
+				[
+					"quoted",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	}
+}

@@ -1,9 +1,12 @@
-# 4D CLI component template
+# POSDevices — receipt printers and cash drawers
 
 An agent-ready **real 4D component project** wrapping a native CLI on macOS and
 Windows. Choose **Go, Rust or C++**; initialization keeps only that starter.
-The working greeting example uses the same deterministic UTF-8 JSON protocol in
-each language. Replace the example with your feature, not the generic adapter.
+This repository is the initialized `miyako/POS` component. It exposes
+`cs.POSDevices.ReceiptPrinter`, `cs.POSDevices.CashDrawer` and
+`cs.POSDevices.Receipt` over the bundled Go CLI `posdev`. See
+[DESIGN.md](DESIGN.md) for the technical specification (dialects, transports,
+delivery states, safety rules and limits).
 
 ## Start here: THINK / ASK → RUN
 
@@ -185,9 +188,9 @@ Host code uses `cs.TemplateCLI.Greeting`; internal code uses `cs.Greeting`.
 convention**, not private access or an exported-class manifest.
 
 Class docs:
-[Greeting](component/4d-component-template/Documentation/Classes/Greeting.md),
-[_CLI](component/4d-component-template/Documentation/Classes/_CLI.md),
-[_Process](component/4d-component-template/Documentation/Classes/_Process.md).
+[ReceiptPrinter](component/POS/Documentation/Classes/ReceiptPrinter.md),
+[_CLI](component/POS/Documentation/Classes/_CLI.md),
+[_Process](component/POS/Documentation/Classes/_Process.md).
 The actual compiler generates `Resources/en.lproj/syntaxEN.json`, preventing
 stale completion metadata.
 
@@ -196,7 +199,8 @@ stale completion metadata.
 After installation, use your initialized namespace:
 
 ```4d
-var $tool : cs.TemplateCLI.Greeting
+var $receipt : cs.POSDevices.Receipt
+var $printer : cs.POSDevices.ReceiptPrinter
 var $result : Object
 var $target : Text
 $target:="macOS-universal"
@@ -227,13 +231,19 @@ UTF-8, exactly one JSON line, LF on both systems, protocol version 1:
 
 | Invocation | Status / stdout / stderr |
 | --- | --- |
-| `component-cli greet --name "4D"` | 0 / `{"protocol":1,"message":"Hello, 4D!"}` + LF / empty |
-| `component-cli --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
-| Invalid/unknown/missing/duplicate args, empty or malformed UTF-8 name | 2 / empty / error JSON below + LF |
+| `posdev --version` | 0 / `{"protocol":1,"version":"0.1.0"}` + LF / empty |
+| `posdev capabilities --device URI` | 0 / `{"protocol":1,"driver":...}` + LF / empty |
+| `posdev print\|render\|status\|drawer-open\|drawer-status ...` | 0 / one JSON line / empty |
+| Invalid arguments or device/job | 2 / empty / error JSON below + LF |
+| Device/transport failure | 3 / empty / error JSON below + LF |
 
 ```json
-{"protocol":1,"error":{"code":"invalid_arguments","message":"expected greet --name <non-empty UTF-8 name> or --version"}}
+{"protocol":1,"error":{"code":"invalid_device","message":"driver must be escpos, starprnt, starline, stargraphic or apg","delivery":"not_sent"}}
 ```
+
+The job document travels in a temporary `--job` file. `print` and `render`
+encode the same bytes; `render` never opens a transport. `delivery` is one of
+`not_sent`, `sent`, `processed` or `unknown`. See [DESIGN.md](DESIGN.md).
 
 No shell is used. `4D.SystemWorker.new` takes **command-line Text**, not argv
 Collection. Each literal argument/path is quoted; File/Folder virtual Resources

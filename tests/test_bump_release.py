@@ -28,6 +28,10 @@ class BumpReleaseTests(unittest.TestCase):
             shutil.copy2(ROOT / name, self.root / name)
         shutil.copy2(ROOT / "tests/test_cli.py", self.root / "tests/test_cli.py")
         shutil.copy2(ROOT / "tests/cli-contract.json", self.root / "tests/cli-contract.json")
+        fixture_config = self.root / "template.json"
+        fixture_data = json.loads(fixture_config.read_text(encoding="utf-8"))
+        fixture_data["initialized"] = False
+        fixture_config.write_text(json.dumps(fixture_data), encoding="utf-8")
         self.git("init", "-q")
         self.git("config", "user.name", "Release fixture")
         self.git("config", "user.email", "release-fixture@example.invalid")
@@ -195,7 +199,9 @@ class BumpReleaseTests(unittest.TestCase):
 
     def test_empty_optional_feature_version_is_rejected_on_equal_retry(self):
         self.configure()
-        feature = self.root / "component/CaseTools/Project/Sources/Classes/Greeting.4dm"
+        feature_class = json.loads(
+            (self.root / "template.json").read_text(encoding="utf-8")).get("feature_class", "Greeting")
+        feature = self.root / "component/CaseTools/Project/Sources/Classes" / (feature_class + ".4dm")
         feature.write_text(feature.read_text() + '\nFunction fixtureVersion()\n\tThis.version:=""\n')
         before = self.snapshot()
         with self.assertRaisesRegex(ValueError, "inconsistent"):

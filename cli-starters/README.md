@@ -3,8 +3,8 @@
 Each starter implements the same dependency-free protocol:
 
 ```text
-component-cli greet --name VALUE
-component-cli --version
+posdev greet --name VALUE
+posdev --version
 ```
 
 Names must be non-empty UTF-8. Arguments are positional and exact; no shell
@@ -15,11 +15,11 @@ and exit with status 2.
 
 Build the selected starter from its directory:
 
-- Go 1.23+: `go build -o component-cli .`
+- Go 1.23+: `go build -o posdev .`
 - Rust (edition 2021): `cargo build --release`
 - C++17: `cmake -S . -B build`, then `cmake --build build`
 
-The initializer may replace the exact string `component-cli` in the selected
+The initializer may replace the exact string `posdev` in the selected
 starter to rename its package and executable.
 
 Run the cross-language contract tests with

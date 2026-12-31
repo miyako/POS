@@ -1,0 +1,8 @@
+posdev bundles the following Go modules statically (CGO disabled):
+
+- github.com/gofrs/flock v0.12.1 (MIT) - flock-LICENSE.txt
+- go.bug.st/serial v1.6.4 (BSD-3-Clause) - go-serial-LICENSE.txt
+- github.com/creack/goselect v0.1.2 (BSD-3-Clause) - goselect-LICENSE.txt
+- golang.org/x/text v0.21.0 (BSD-3-Clause) - x-text-LICENSE.txt
+- golang.org/x/sys v0.22.0 (BSD-3-Clause) - x-sys-LICENSE.txt
+- The Go standard library (BSD-3-Clause) - Go-LICENSE.txt
