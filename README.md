@@ -162,7 +162,7 @@ posdev <ports|capabilities|status|print|render|drawer-open|drawer-status>
   exit `2` for invalid requests and `3` for device errors.
 | Invocation | Output |
 | --- | --- |
-| `posdev --version` | `{"protocol":1,"version":"21.0.0"}` |
+| `posdev --version` | `{"protocol":1,"version":"21.0.1"}` |
 
 - The version tracks the component version.
 - The job document travels in a `--job` file, never in argv.

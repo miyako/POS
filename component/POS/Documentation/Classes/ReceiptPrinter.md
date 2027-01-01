@@ -38,5 +38,5 @@ Calls block for up to `timeoutMs` (default 15 s): run them in a worker, not the 
 
 ```4d
 // posdev --version
-// {"protocol":1,"version":"21.0.0"}
+// {"protocol":1,"version":"21.0.1"}
 ```
