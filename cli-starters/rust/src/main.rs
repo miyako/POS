@@ -30,7 +30,7 @@ fn main() {
         .collect();
     if let Ok(args) = args {
         if args.len() == 1 && args[0] == "--version" {
-            println!(r#"{{"protocol":1,"version":"0.1.0"}}"#);
+            println!(r#"{{"protocol":1,"version":"21.0.0"}}"#);
             return;
         }
         if args.len() == 3 && args[0] == "greet" && args[1] == "--name" && !args[2].is_empty() {

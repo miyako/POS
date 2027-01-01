@@ -32,6 +32,18 @@ class BumpReleaseTests(unittest.TestCase):
         fixture_data = json.loads(fixture_config.read_text(encoding="utf-8"))
         fixture_data["initialized"] = False
         fixture_config.write_text(json.dumps(fixture_data), encoding="utf-8")
+        migrated_version = json.loads((ROOT / "template.json").read_text())["version"]
+        if migrated_version != "0.1.0":
+            for path in self.root.rglob("*"):
+                if not path.is_file() or ".git" in path.parts:
+                    continue
+                try:
+                    content = path.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    continue
+                updated = content.replace(migrated_version, "0.1.0")
+                if updated != content:
+                    path.write_text(updated, encoding="utf-8")
         self.git("init", "-q")
         self.git("config", "user.name", "Release fixture")
         self.git("config", "user.email", "release-fixture@example.invalid")

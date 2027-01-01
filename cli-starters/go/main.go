@@ -48,7 +48,7 @@ func main() {
 		}
 	}
 	if len(args) == 1 && args[0] == "--version" {
-		fmt.Println(`{"protocol":1,"version":"0.1.0"}`)
+		fmt.Println(`{"protocol":1,"version":"21.0.0"}`)
 		return
 	}
 	if len(args) == 3 && args[0] == "greet" && args[1] == "--name" && args[2] != "" {
