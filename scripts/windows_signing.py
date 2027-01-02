@@ -35,6 +35,13 @@ def release_revision(root):
         raise ValueError("Windows signing requires the exact release checkout")
 
 
+def dispatch_revision():
+    revision = os.environ.get("GITHUB_SHA", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Windows signing requires the dispatch commit")
+    return revision
+
+
 def regular(path):
     if not path.is_file() or any(item.is_symlink() for item in (path, *path.parents)):
         raise ValueError("Windows signing requires regular files without symlinks: " + str(path))
@@ -133,7 +140,7 @@ def verify_artifact_metadata(artifact_id, expected_digest, label):
     api_url = "https://api.github.com"
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
-    revision = os.environ.get("RELEASE_SHA", "")
+    revision = dispatch_revision()
     repository_id = os.environ.get("GITHUB_REPOSITORY_ID", "")
     if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)
             or not token or not re.fullmatch(r"[0-9]+", run_id)
@@ -203,7 +210,8 @@ def verify_central_artifact(root, config, binary, manifest, signed_dir):
         "@64b109de5473650452815bffe045dc2006abfaf4"
     )
     repository = os.environ.get("GITHUB_REPOSITORY", "")
-    revision = os.environ.get("RELEASE_SHA", "")
+    release = os.environ.get("RELEASE_SHA", "")
+    dispatch = dispatch_revision()
     input_id = os.environ.get("INPUT_UNSIGNED_ARTIFACT_ID", "")
     input_digest = digest(os.environ.get("INPUT_UNSIGNED_ARTIFACT_DIGEST", ""), "unsigned artifact digest")
     signed_id = os.environ.get("SIGNED_ARTIFACT_ID", "")
@@ -218,7 +226,7 @@ def verify_central_artifact(root, config, binary, manifest, signed_dir):
         "service_workflow_ref": expected_service,
         "ref": "refs/heads/main",
         "event": "workflow_dispatch",
-        "commit": revision,
+        "commit": dispatch,
         "run_id": run_id,
         "run_attempt": attempt,
         "artifact_id": input_id,
@@ -231,7 +239,7 @@ def verify_central_artifact(root, config, binary, manifest, signed_dir):
         actual = source.get(key) if isinstance(source, dict) else None
         if expected is None or str(actual) != str(expected):
             raise ValueError("central signing evidence does not match caller " + key)
-    if (not re.fullmatch(r"[0-9a-f]{40}", revision)
+    if (not re.fullmatch(r"[0-9a-f]{40}", release)
             or not re.fullmatch(r"[0-9]+", input_id)
             or not re.fullmatch(r"[0-9]+", signed_id)
             or not re.fullmatch(r"[0-9]+", run_id)
