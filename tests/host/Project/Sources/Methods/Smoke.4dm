@@ -60,7 +60,7 @@ If (Not($result.ok)) | ($result.value.driver#"escpos")
 End if
 $result:=$tool._decode(cs.POSDevices._CLI.new("posdev"; $target).execute(New collection("--version")))
 $report.version:=$result
-If (Not($result.ok)) | ($result.value.version#"21.0.1")
+If (Not($result.ok)) | ($result.value.version#"21.0.2")
 	$report.success:=False
 End if
 $outFile:=Folder(Temporary folder; fk platform path).file("posdev-smoke-"+Generate UUID+".bin")
