@@ -13,7 +13,7 @@ import (
 	"go.bug.st/serial"
 )
 
-const version = "21.0.4"
+const version = "21.0.5"
 
 // Delivery tells the host whether repeating a request is safe.
 const (

@@ -6,6 +6,6 @@
   "cli": "posdev",
   "language": "go",
   "feature": "Receipt printers and cash drawers",
-  "version": "21.0.4",
+  "version": "21.0.5",
   "feature_class": "ReceiptPrinter"
 }
