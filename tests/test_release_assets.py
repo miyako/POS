@@ -264,32 +264,35 @@ class ReleaseAssetsTests(unittest.TestCase):
             sha256=release_assets.sha256(archive), bytes=archive.stat().st_size)
         self.report["artifact"] = self.report["assets"][0]
         self.save()
-        with patch.dict("os.environ", {}, clear=True):
+        with patch.dict("os.environ", {"GITHUB_SHA": self.revision}, clear=True):
             self.assertEqual(len(self.verify()), 2)
         signing["signed_artifact_metadata"]["digest"] = "0" * 64
         self.save()
-        with self.assertRaisesRegex(ValueError, "artifact metadata"):
-            self.verify()
+        with patch.dict("os.environ", {"GITHUB_SHA": self.revision}):
+            with self.assertRaisesRegex(ValueError, "artifact metadata"):
+                self.verify()
         signing["signed_artifact_metadata"]["digest"] = "2" * 64
         # Parallel signings in one dispatch are told apart by one lowercase slug
         # on each artifact name, in a different position for each output.
         signing["signed_artifact_metadata"]["name"] = "windows-signed-789012-2-x64"
         signing["unsigned_artifact_metadata"]["name"] = "windows-unsigned-arm64-789012-2"
         self.save()
-        with patch.dict("os.environ", {}, clear=True):
+        with patch.dict("os.environ", {"GITHUB_SHA": self.revision}, clear=True):
             self.assertEqual(len(self.verify()), 2)
         for name in ("windows-unsigned-789012-2-arm64", "windows-signed-789012-2-ARM64",
                      "windows-signed-arm64-789012-2"):
             signing["signed_artifact_metadata"]["name"] = name
             self.save()
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "artifact metadata"):
-                self.verify()
+            with patch.dict("os.environ", {"GITHUB_SHA": self.revision}):
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "artifact metadata"):
+                    self.verify()
         signing["signed_artifact_metadata"]["name"] = "windows-signed-789012-2"
         signing["unsigned_artifact_metadata"]["name"] = "windows-unsigned-789012-2"
         self.report["steps"]["windows_signing"] = {"status": "not_run"}
         self.save()
-        with self.assertRaisesRegex(ValueError, "Windows signing policy"):
-            self.verify()
+        with patch.dict("os.environ", {"GITHUB_SHA": self.revision}):
+            with self.assertRaisesRegex(ValueError, "Windows signing policy"):
+                self.verify()
 
     def signed_assets(self):
         name = "example-component"
