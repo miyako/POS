@@ -195,7 +195,7 @@
         "path": "/renamedExecutable",
         "equals": {
           "ok": true,
-          "stdout": "{\"protocol\":1,\"version\":\"21.0.2\"}\n",
+          "stdout": "{\"protocol\":1,\"version\":\"21.0.3\"}\n",
           "stderr": "",
           "exitCode": 0
         }
