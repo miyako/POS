@@ -311,9 +311,14 @@ class BumpReleaseTests(unittest.TestCase):
         policy.write_text('{"schema":1,"apple_notarized_versions":["0.1.0"]}\n')
         bump_release.apply(self.root, "0.2.0")
         after = readme.read_text()
-        # Only the live CLI response example changes, not release commands,
-        # upstream links, dependency-manager examples or historical observations.
-        self.assertEqual(after, original.replace('"version":"0.1.0"', '"version":"0.2.0"') + history)
+        # Only live version surfaces change, not release history, upstream
+        # links, dependency pins or historical observations.
+        expected = (original
+                    .replace('"version":"0.1.0"', '"version":"0.2.0"')
+                    .replace('"tag": "0.1.0"', '"tag": "0.2.0"')
+                    .replace('authoritative at `0.1.0`', 'authoritative at `0.2.0`')
+                    .replace('--tag 0.1.0 --unpack-test', '--tag 0.2.0 --unpack-test'))
+        self.assertEqual(after, expected + history)
         self.assertIn('name = "third-party"\nversion = "0.1.0"', cargo.read_text())
         self.assertIn('third-party = "0.1.0"', manifest.read_text())
         self.assertIn('["0.1.0"]', policy.read_text())

@@ -208,6 +208,9 @@ def plan(root, version, repository=None):
             r'\.value\.version\s*[#=]\s*"(?P<version>[^"\r\n]+)"', required=True)
     literal("README.md", r"^\|[^\n]*`" + re.escape(config["cli"])
             + r" --version`[^\n]*" + protocol, required=True)
+    literal("README.md", r'"tag"\s*:\s*"(?P<version>[^"\r\n]+)"')
+    literal("README.md", r'(?i:authoritative at `)(?P<version>[^`\r\n]+)`')
+    literal("README.md", r"--tag (?P<version>[0-9][^\s`]*) --unpack-test")
     literal(component / "Documentation/Classes" / (feature + ".md"), protocol, required=True)
     # The independent Python CLI test also contains a literal --version response.
     literal("tests/test_cli.py", protocol, required=True)
