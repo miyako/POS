@@ -2,7 +2,7 @@
 
 ## Approved 4D component migration
 
-- The root `Info.plist` is authoritative at `21.0.3`; its `CFBundleShortVersionString` and `CFBundleVersion` must match `template.json` and `package.json`.
+- The root `Info.plist` is authoritative at `21.0.4`; its `CFBundleShortVersionString` and `CFBundleVersion` must match `template.json` and `package.json`.
 - Release archives use `<name>.4dbase/Contents/`, including `Contents/Info.plist`, `Contents/Resources/`, `Contents/Libraries/`, and `Contents/<name>.4DZ`. Source component folders retain their original project layout.
 - **Build** is the only release dispatch. Its `mode` input defaults to `patch`; the integrated bump job reads the plist, commits and pushes synchronized source, and preflight/build/publication use the resulting SHA and prefix-free tag. `bump-version.yml` is retired. Earlier text describing a separate Bump workflow or an old package layout is superseded by this contract.
 
@@ -41,7 +41,7 @@ Install through the 4D **Dependency manager** with GitHub dependency
 {
   "version": 2100,
   "dependencies": {
-    "POS": {"github": "miyako/POS", "tag": "21.0.3"}
+    "POS": {"github": "miyako/POS", "tag": "21.0.4"}
   }
 }
 ```
@@ -162,7 +162,7 @@ posdev <ports|capabilities|status|print|render|drawer-open|drawer-status>
   exit `2` for invalid requests and `3` for device errors.
 | Invocation | Output |
 | --- | --- |
-| `posdev --version` | `{"protocol":1,"version":"21.0.3"}` |
+| `posdev --version` | `{"protocol":1,"version":"21.0.4"}` |
 
 - The version tracks the component version.
 - The job document travels in a `--job` file, never in argv.
@@ -224,7 +224,7 @@ python3 scripts/build_cli.py --target macos-arm64
 python3 scripts/ci_config.py download-tool4d
 python3 scripts/test_4d.py --tool4d .tools/tool4d.app/Contents/MacOS/tool4d
 python3 scripts/compile_component.py --tool4d .tools/tool4d.app/Contents/MacOS/tool4d
-python3 scripts/package_component.py --repository miyako/POS --tag 21.0.3 --unpack-test
+python3 scripts/package_component.py --repository miyako/POS --tag 21.0.4 --unpack-test
 ```
 
 Local orchestration of the full unsigned pipeline (Go cross-builds on macOS):
