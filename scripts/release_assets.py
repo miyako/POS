@@ -2,6 +2,7 @@
 """Verify downloaded accepted assets before creating a release tag and publication."""
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import re
 import stat
@@ -66,13 +67,16 @@ def verify_windows_signing(manifest, config, repository, revision):
             raise ValueError("Windows signing artifact digests must be SHA-256")
     evidence = signing["evidence"]
     source = evidence.get("source") if isinstance(evidence, dict) else None
+    dispatch = os.environ.get("GITHUB_SHA") or revision
+    if not re.fullmatch(r"[0-9a-f]{40}", dispatch):
+        raise ValueError("Windows signing dispatch commit is malformed")
     expected_source = {
         "repository": repository,
         "workflow_ref": repository + "/.github/workflows/build.yml@refs/heads/main",
         "service_workflow_ref": service_ref,
         "ref": "refs/heads/main",
         "event": "workflow_dispatch",
-        "commit": revision,
+        "commit": dispatch,
         "artifact_id": signing["unsigned_artifact_id"],
         "artifact_sha256": signing["unsigned_artifact_digest"],
         "policy_ref": signing["policy_ref"],
@@ -93,7 +97,7 @@ def verify_windows_signing(manifest, config, repository, revision):
             "digest": signing[kind + "_artifact_digest"],
             "run_id": str(source["run_id"]),
             "repository_id": str(source["repository_id"]),
-            "head_sha": revision,
+            "head_sha": dispatch,
         }
         # A caller that signs more than one executable in one dispatch marks each
         # artifact with a single slug: the central output keeps it at the end of
